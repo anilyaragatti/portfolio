@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
     <!-- Icons -->
@@ -23,19 +23,19 @@
 <body>
 
     <!-- Navigation -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Main navigation">
         <div class="container nav-content">
             <a href="#" class="logo">Port<span>folio.</span></a>
-            <ul class="nav-links">
+            <ul class="nav-links" id="primary-navigation">
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#achievements">Achievements</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <div class="hamburger">
-                <i class="fas fa-bars"></i>
-            </div>
+            <button class="hamburger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
         </div>
     </nav>
 
@@ -43,6 +43,7 @@
     <section id="hero" class="hero">
         <div class="container hero-content">
             <div class="hero-text">
+                <span class="status-badge"><span class="status-dot"></span> ISE @ City Engineering College <span class="status-divider">•</span> Open to Internships</span>
                 <span class="greeting">Hello, I'm</span>
                 <h1 class="name">Anil <span class="accent-text">Yaragatti</span></h1>
                 <h2 class="title"> Aspiring Software Engineer & <br> Full-Stack Developer</h2>
@@ -56,10 +57,8 @@
             <div class="hero-image-container">
                 <div class="profile-frame">
                     <img src="Anil_DSC_2319.JPG.jpeg" alt="Profile Photo" class="profile-photo">
+                    <span class="portrait-sheen" aria-hidden="true"></span>
                 </div>
-                <div class="floating-icon icon-1"><i class="fab fa-java"></i></div>
-                <div class="floating-icon icon-2"><i class="fab fa-react"></i></div>
-                <div class="floating-icon icon-3"><i class="fas fa-brain"></i></div>
             </div>
         </div>
         <div class="scroll-down">
@@ -199,7 +198,7 @@
                             <div class="tech-icon"><i class="fas fa-code"></i><span>VS code</span></div>
                             <!-- <div class="tech-icon"><i class="fab fa-aws"></i><span>AWS</span></div> -->
                             <div class="tech-icon"><i class="fas fa-leaf"></i><span>MongoDB</span></div>
-                            <div class="tech-icon"><i class="fas fa-server"></i><span>PostgreSQL</span></div>
+                            <!-- <div class="tech-icon"><i class="fas fa-server"></i><span>PostgreSQL</span></div> -->
                             <div class="tech-icon"><i class="fas fa-rocket"></i><span>Hoppscotch</span></div>
                         </div>
                     </div>
@@ -214,11 +213,10 @@
                 <div class="projects-grid">
                     <div class="project-card">
                         <div class="project-image">
-                            <img src="https://via.placeholder.com/600x400/1e293b/38bdf8?text=AI+Chatbot"
-                                alt="AI Chatbot">
+                    <div class="project-art art-chatbot" role="img" aria-label="Abstract conversational AI visualization"><svg class="scene-svg" viewBox="0 0 600 260" aria-hidden="true" focusable="false"><path d="M0 210 180 110l230 18 190 78-210 54H155z" fill="#EDE3D5"/><path d="m180 110 210 46v104l-210-53z" fill="#F5EFE6"/><path d="m390 156 210 50-210 54z" fill="#DFD3C3"/><path d="m88 100 120-67 122 35-121 72z" fill="#FAF6F0" stroke="#3B2C26" stroke-width="2"/><path d="m209 140 121-72v68l-121 72z" fill="#EDE3D5" stroke="#3B2C26" stroke-width="2"/><path d="m88 100 121 40v68L88 166z" fill="#DFD3C3" stroke="#3B2C26" stroke-width="2"/><path d="m124 110 54-31 57 19-54 33z" fill="#14B8A6" opacity=".86"/><path d="M377 84h82v50h-82zM388 98h55M388 110h39" fill="none" stroke="#14B8A6" stroke-width="4" stroke-linecap="round"/><circle cx="471" cy="88" r="8" fill="#06D6A0"/></svg><span class="art-kicker">NLP / 01</span><span class="chat-orbit"></span><span class="chat-core"><i class="fas fa-comment-dots"></i></span><span class="art-caption">CONTEXT · LANGUAGE · INTENT</span></div>
                             <div class="project-overlay">
-                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                                <a href="#" class="project-link"><i class="fab fa-github"></i></a>
+                                <a href="#" class="project-link" aria-label="Live preview unavailable" aria-disabled="true" tabindex="-1"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                                <a href="#" class="project-link" aria-label="Source code unavailable" aria-disabled="true" tabindex="-1"><i class="fab fa-github" aria-hidden="true"></i></a>
                             </div>
                         </div>
                         <div class="project-content">
@@ -238,11 +236,10 @@
 
                     <div class="project-card">
                         <div class="project-image">
-                            <img src="https://via.placeholder.com/600x400/1e293b/818cf8?text=E-Commerce+Platform"
-                                alt="E-Commerce Platform">
+                    <div class="project-art art-commerce" role="img" aria-label="Abstract e-commerce dashboard visualization"><svg class="scene-svg" viewBox="0 0 600 260" aria-hidden="true" focusable="false"><path d="m55 207 233-115 250 73-231 95z" fill="#EDE3D5"/><path d="m288 92 250 73v52l-231 43v-52z" fill="#DFD3C3"/><path d="m55 207 233-115v52L55 260z" fill="#F5EFE6"/><path d="m150 99 150-73 153 48-153 78z" fill="#FAF6F0" stroke="#3B2C26" stroke-width="2"/><path d="m300 152 153-78v92l-153 77z" fill="#EDE3D5" stroke="#3B2C26" stroke-width="2"/><path d="m150 99 150 53v91l-150-54z" fill="#DFD3C3" stroke="#3B2C26" stroke-width="2"/><path d="m190 106 48-24 47 17-48 26zM267 132l47-25 49 16-48 27z" fill="#14B8A6"/><path d="m189 137 48 17v46l-48-17zM267 163l48 17v46l-48-17z" fill="#FAF6F0" stroke="#3B2C26" stroke-width="2"/><path d="M408 49v44l35 12 20-28-20-27z" fill="#06D6A0" stroke="#3B2C26" stroke-width="2"/></svg><span class="art-kicker">COMMERCE / 02</span><span class="commerce-window"><i></i><i></i><i></i><b></b><b></b><b></b></span><span class="art-caption">CATALOG · CART · CHECKOUT</span></div>
                             <div class="project-overlay">
-                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                                <a href="#" class="project-link"><i class="fab fa-github"></i></a>
+                                <a href="#" class="project-link" aria-label="Live preview unavailable" aria-disabled="true" tabindex="-1"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                                <a href="#" class="project-link" aria-label="Source code unavailable" aria-disabled="true" tabindex="-1"><i class="fab fa-github" aria-hidden="true"></i></a>
                             </div>
                         </div>
                         <div class="project-content">
@@ -262,11 +259,10 @@
 
                     <div class="project-card">
                         <div class="project-image">
-                            <img src="https://via.placeholder.com/600x400/1e293b/38bdf8?text=Image+Recognition"
-                                alt="Image Recognition">
+                    <div class="project-art art-vision" role="img" aria-label="Abstract computer vision detection visualization"><svg class="scene-svg" viewBox="0 0 600 260" aria-hidden="true" focusable="false"><path d="m55 206 215-111 284 74-224 91z" fill="#EDE3D5"/><path d="m270 95 284 74v45l-224 46v-45z" fill="#DFD3C3"/><path d="m55 206 215-111v45L55 260z" fill="#FAF6F0"/><path d="m220 72 87-44 94 27-87 47z" fill="#FAF6F0" stroke="#3B2C26" stroke-width="2"/><path d="m314 102 87-47v94l-87 48z" fill="#DFD3C3" stroke="#3B2C26" stroke-width="2"/><path d="m220 72 94 30v95l-94-31z" fill="#EDE3D5" stroke="#3B2C26" stroke-width="2"/><path d="M194 50v122l148 48 123-69V75L342 35z" fill="none" stroke="#14B8A6" stroke-width="4" stroke-dasharray="10 8"/><path d="M243 128h108M297 92v100" stroke="#06D6A0" stroke-width="3" opacity=".9"/><circle cx="350" cy="133" r="7" fill="#14B8A6"/></svg><span class="art-kicker">VISION / 03</span><span class="vision-frame"><i></i><b>OBJECT 95%</b></span><span class="art-caption">DETECT · CLASSIFY · RESPOND</span></div>
                             <div class="project-overlay">
-                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                                <a href="#" class="project-link"><i class="fab fa-github"></i></a>
+                                <a href="#" class="project-link" aria-label="Live preview unavailable" aria-disabled="true" tabindex="-1"><i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+                                <a href="#" class="project-link" aria-label="Source code unavailable" aria-disabled="true" tabindex="-1"><i class="fab fa-github" aria-hidden="true"></i></a>
                             </div>
                         </div>
                         <div class="project-content">
@@ -294,8 +290,7 @@
                 <div class="achievements-grid">
                     <div class="achievement-card">
                         <div class="achievement-image">
-                            <img src="https://via.placeholder.com/400x250/1e293b/38bdf8?text=Hackathon+Winner"
-                                alt="Hackathon Winner">
+                            <div class="achievement-art art-hackathon" role="img" aria-label="Hackathon achievement abstract banner"><svg class="scene-svg" viewBox="0 0 500 170" aria-hidden="true" focusable="false"><path d="m0 142 180-86 320 63-189 51z" fill="#EDE3D5"/><path d="m180 56 131 35v79l-131-28z" fill="#FAF6F0" stroke="#3B2C26" stroke-width="2"/><path d="m311 91 189 28v51l-189 0z" fill="#DFD3C3"/><path d="m219 44 33-20 34 20-34 19zM240 62h25v42h-25z" fill="#14B8A6"/></svg><span>01 / BUILD</span><i class="fas fa-trophy"></i></div>
                         </div>
                         <div class="achievement-content">
                             <div class="achievement-icon">
@@ -312,8 +307,7 @@
 
                     <div class="achievement-card">
                         <div class="achievement-image">
-                            <img src="https://via.placeholder.com/400x250/1e293b/818cf8?text=Research+Publication"
-                                alt="Research Publication">
+                            <div class="achievement-art art-research" role="img" aria-label="Research achievement abstract banner"><svg class="scene-svg" viewBox="0 0 500 170" aria-hidden="true" focusable="false"><path d="m60 142 163-82 222 55-170 52z" fill="#EDE3D5"/><path d="m160 67 82-42 95 26-83 44z" fill="#FAF6F0" stroke="#3B2C26" stroke-width="2"/><path d="m254 95 83-44v51l-83 43z" fill="#DFD3C3" stroke="#3B2C26" stroke-width="2"/><path d="m160 67 94 28v50l-94-28z" fill="#F5EFE6" stroke="#3B2C26" stroke-width="2"/><path d="m178 68 63-32 61 18-63 34z" fill="#14B8A6" opacity=".8"/></svg><span>02 / RESEARCH</span><i class="fas fa-book-open"></i></div>
                         </div>
                         <div class="achievement-content">
                             <div class="achievement-icon">
@@ -330,8 +324,7 @@
 
                     <div class="achievement-card">
                         <div class="achievement-image">
-                            <img src="https://via.placeholder.com/400x250/1e293b/38bdf8?text=Google+Certified"
-                                alt="Google Cloud Certification">
+                            <div class="achievement-art art-cloud" role="img" aria-label="Cloud certification abstract banner"><svg class="scene-svg" viewBox="0 0 500 170" aria-hidden="true" focusable="false"><path d="m25 137 187-91 260 63-196 58z" fill="#EDE3D5"/><path d="m215 43 92-23 98 29-94 31z" fill="#FAF6F0" stroke="#3B2C26" stroke-width="2"/><path d="m311 80 94-31v59l-94 33z" fill="#DFD3C3" stroke="#3B2C26" stroke-width="2"/><path d="m215 43 96 37v61l-96-34z" fill="#F5EFE6" stroke="#3B2C26" stroke-width="2"/><path d="M239 73c0-12 10-21 22-21 8-17 34-15 39 3 15-1 23 9 20 20h-81z" fill="#14B8A6"/></svg><span>03 / CLOUD</span><i class="fas fa-cloud"></i></div>
                         </div>
                         <div class="achievement-content">
                             <div class="achievement-icon">
@@ -348,8 +341,7 @@
 
                     <div class="achievement-card">
                         <div class="achievement-image">
-                            <img src="https://via.placeholder.com/400x250/1e293b/818cf8?text=Startup+Launch"
-                                alt="Startup Launch">
+                            <div class="achievement-art art-startup" role="img" aria-label="Startup achievement abstract banner"><svg class="scene-svg" viewBox="0 0 500 170" aria-hidden="true" focusable="false"><path d="m0 142 170-84 330 63-180 49z" fill="#EDE3D5"/><path d="m169 58 95-34 102 31-98 37z" fill="#FAF6F0" stroke="#3B2C26" stroke-width="2"/><path d="m268 92 98-37v60l-98 39z" fill="#DFD3C3" stroke="#3B2C26" stroke-width="2"/><path d="m169 58 99 34v62l-99-31z" fill="#F5EFE6" stroke="#3B2C26" stroke-width="2"/><path d="m210 72 27-24 27 22-27 14z" fill="#06D6A0"/><path d="m237 84 27-14v44l-27 16z" fill="#14B8A6"/></svg><span>04 / LAUNCH</span><i class="fas fa-rocket"></i></div>
                         </div>
                         <div class="achievement-content">
                             <div class="achievement-icon">
@@ -366,8 +358,7 @@
 
                     <div class="achievement-card">
                         <div class="achievement-image">
-                            <img src="https://via.placeholder.com/400x250/1e293b/38bdf8?text=Open+Source"
-                                alt="Open Source Contribution">
+                            <div class="achievement-art art-open" role="img" aria-label="Open source achievement abstract banner"><svg class="scene-svg" viewBox="0 0 500 170" aria-hidden="true" focusable="false"><path d="m34 139 185-92 250 62-194 58z" fill="#EDE3D5"/><path d="m122 83 85-46 105 31-87 47z" fill="#FAF6F0" stroke="#3B2C26" stroke-width="2"/><path d="m225 115 87-47v53l-87 45z" fill="#DFD3C3" stroke="#3B2C26" stroke-width="2"/><path d="m122 83 103 32v51l-103-34z" fill="#F5EFE6" stroke="#3B2C26" stroke-width="2"/><path d="m161 86 45-24 47 15-46 25z" fill="#14B8A6"/><path d="m206 102 47-25v26l-47 25z" fill="#06D6A0"/></svg><span>05 / OPEN SOURCE</span><i class="fab fa-github"></i></div>
                         </div>
                         <div class="achievement-content">
                             <div class="achievement-icon">
@@ -384,8 +375,7 @@
 
                     <div class="achievement-card">
                         <div class="achievement-image">
-                            <img src="https://via.placeholder.com/400x250/1e293b/818cf8?text=Dean's+List"
-                                alt="Academic Excellence">
+                            <div class="achievement-art art-academic" role="img" aria-label="Academic achievement abstract banner"><svg class="scene-svg" viewBox="0 0 500 170" aria-hidden="true" focusable="false"><path d="m8 140 184-87 300 64-193 53z" fill="#EDE3D5"/><path d="m115 81 118-54 127 40-119 58z" fill="#FAF6F0" stroke="#3B2C26" stroke-width="2"/><path d="m241 125 119-58v44l-119 57z" fill="#DFD3C3" stroke="#3B2C26" stroke-width="2"/><path d="m115 81 126 44v43l-126-41z" fill="#F5EFE6" stroke="#3B2C26" stroke-width="2"/><path d="m160 75 72-33 78 24-73 35z" fill="#14B8A6"/><path d="M233 101v33" stroke="#06D6A0" stroke-width="4"/></svg><span>06 / ACADEMIC</span><i class="fas fa-graduation-cap"></i></div>
                         </div>
                         <div class="achievement-content">
                             <div class="achievement-icon">
@@ -433,15 +423,19 @@
                     </div>
                     <form class="contact-form" id="contactForm">
                         <div class="form-group">
+                            <label for="name">Your name</label>
                             <input type="text" id="name" name="name" placeholder="Your Name" required>
                         </div>
                         <div class="form-group">
+                            <label for="email">Email address</label>
                             <input type="email" id="email" name="email" placeholder="Your Email" required>
                         </div>
                         <div class="form-group">
+                            <label for="subject">Subject</label>
                             <input type="text" id="subject" name="subject" placeholder="Subject" required>
                         </div>
                         <div class="form-group">
+                            <label for="message">Message</label>
                             <textarea id="message" name="message" rows="5" placeholder="Your Message"
                                 required></textarea>
                         </div>
@@ -449,6 +443,7 @@
                             <span>Send Message</span>
                             <i class="fas fa-paper-plane"></i>
                         </button>
+                        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
                     </form>
                 </div>
             </div>
@@ -470,3 +465,4 @@
 </body>
 
 </html>
+

@@ -1,95 +1,146 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Navigation Scroll Effect
     const navbar = document.querySelector('.navbar');
+    const navLinks = [...document.querySelectorAll('.nav-links a')];
+    const navList = document.querySelector('.nav-links');
+    const menuButton = document.querySelector('.hamburger');
+    const menuIcon = menuButton?.querySelector('i');
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.style.background = 'rgba(15, 23, 42, 0.95)';
-            navbar.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
-        } else {
-            navbar.style.background = 'rgba(15, 23, 42, 0.85)';
-            navbar.style.boxShadow = 'none';
-        }
-    });
+    const updateNavbar = () => navbar.classList.toggle('scrolled', window.scrollY > 12);
+    updateNavbar();
+    window.addEventListener('scroll', updateNavbar, { passive: true });
 
-    // Validating smooth scroll for all anchor links
+    const setMenuOpen = (open) => {
+        navList?.classList.toggle('active', open);
+        menuButton?.setAttribute('aria-expanded', String(open));
+        menuButton?.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        menuIcon?.classList.toggle('fa-bars', !open);
+        menuIcon?.classList.toggle('fa-xmark', open);
+    };
+    menuButton?.addEventListener('click', () => setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true'));
+    navLinks.forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') setMenuOpen(false); });
+
+    const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach(link => {
+                const active = link.hash === `#${entry.target.id}`;
+                link.classList.toggle('active', active);
+                if (active) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
+            });
+        });
+    }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+    sections.forEach(section => sectionObserver.observe(section));
+
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-
-            const targetElement = document.querySelector(targetId);
-            if (targetElement) {
-                targetElement.scrollIntoView({
-                    behavior: 'smooth'
-                });
-            }
+        anchor.addEventListener('click', event => {
+            const id = anchor.getAttribute('href');
+            if (!id || id === '#') { event.preventDefault(); return; }
+            const target = document.querySelector(id);
+            if (!target) return;
+            event.preventDefault();
+            target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+            history.replaceState(null, '', id);
         });
     });
 
-    // Skill Bar Animation on Scroll
-    const animateSkillBars = () => {
-        const skillBars = document.querySelectorAll('.skill-progress');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const progress = entry.target.getAttribute('data-progress');
-                    entry.target.style.width = progress + '%';
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.5 });
+    const skillBars = document.querySelectorAll('.skill-progress');
+    if ('IntersectionObserver' in window) {
+        const skillObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const progress = Number(entry.target.dataset.progress);
+            entry.target.style.transform = `scaleX(${Math.min(100, Math.max(0, progress)) / 100})`;
+            skillObserver.unobserve(entry.target);
+        }), { threshold: 0.4 });
+        skillBars.forEach(bar => skillObserver.observe(bar));
+    } else {
+        skillBars.forEach(bar => { bar.style.transform = `scaleX(${Math.min(100, Math.max(0, Number(bar.dataset.progress))) / 100})`; });
+    }
 
-        skillBars.forEach(bar => observer.observe(bar));
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    contactForm?.addEventListener('submit', event => {
+        event.preventDefault();
+        if (!contactForm.reportValidity()) return;
+        formStatus.textContent = 'Thanks for reaching out! Your message is ready, though this demo form does not send email yet.';
+        contactForm.reset();
+    });
+
+    // Pointer-only tilt stays on the compositor: no stateful layout updates or 3D library.
+    const spatialQuery = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 901px) and (prefers-reduced-motion: no-preference)');
+    const spatialCards = [...document.querySelectorAll('.stat-card, .project-card, .achievement-card')];
+    const portraitStage = document.querySelector('.hero-image-container');
+    let spatialFrame = 0;
+
+    const bindTilt = (element, maxAngle = 5) => {
+        let bounds;
+        let pointerX = 0;
+        let pointerY = 0;
+        const paint = () => {
+            spatialFrame = 0;
+            const x = pointerX / bounds.width;
+            const y = pointerY / bounds.height;
+            element.style.setProperty('--tilt-y', `${(x - 0.5) * maxAngle * 2}deg`);
+            element.style.setProperty('--tilt-x', `${(0.5 - y) * maxAngle * 2}deg`);
+            element.style.setProperty('--sheen-x', `${x * 100}%`);
+            element.style.setProperty('--sheen-y', `${y * 100}%`);
+        };
+        element.addEventListener('pointerenter', event => {
+            if (event.pointerType !== 'mouse' || !spatialQuery.matches) return;
+            bounds = element.getBoundingClientRect();
+            element.classList.add('is-tilting');
+        });
+        element.addEventListener('pointermove', event => {
+            if (!element.classList.contains('is-tilting')) return;
+            pointerX = event.clientX - bounds.left;
+            pointerY = event.clientY - bounds.top;
+            if (!spatialFrame) spatialFrame = requestAnimationFrame(paint);
+        });
+        element.addEventListener('pointerleave', () => {
+            element.classList.remove('is-tilting');
+            element.style.setProperty('--tilt-x', '0deg');
+            element.style.setProperty('--tilt-y', '0deg');
+        });
     };
 
-    animateSkillBars();
-
-    // Mobile Menu Toggle
-    const hamburger = document.querySelector('.hamburger');
-    const navLinks = document.querySelector('.nav-links');
-
-    if (hamburger) {
-        hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            hamburger.querySelector('i').classList.toggle('fa-bars');
-            hamburger.querySelector('i').classList.toggle('fa-times');
+    const enableSpatialEffects = () => {
+        spatialCards.forEach(card => {
+            card.classList.add('tilt-card');
+            bindTilt(card, card.classList.contains('stat-card') ? 4 : 6);
         });
-
-        // Close menu when clicking on a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                hamburger.querySelector('i').classList.add('fa-bars');
-                hamburger.querySelector('i').classList.remove('fa-times');
+        if (!portraitStage) return;
+        const portrait = portraitStage.querySelector('.profile-frame');
+        const portraitSheen = portraitStage.querySelector('.portrait-sheen');
+        let bounds;
+        let x = 0;
+        let y = 0;
+        portraitStage.addEventListener('pointerenter', event => {
+            if (event.pointerType === 'mouse' && spatialQuery.matches) {
+                bounds = portraitStage.getBoundingClientRect();
+                portraitSheen?.classList.add('is-active');
+            }
+        });
+        portraitStage.addEventListener('pointermove', event => {
+            if (event.pointerType !== 'mouse' || !spatialQuery.matches || !bounds || !portrait) return;
+            x = (event.clientX - bounds.left) / bounds.width - 0.5;
+            y = (event.clientY - bounds.top) / bounds.height - 0.5;
+            if (spatialFrame) return;
+            spatialFrame = requestAnimationFrame(() => {
+                spatialFrame = 0;
+                portrait.style.setProperty('--portrait-x', `${x * 10}px`);
+                portrait.style.setProperty('--portrait-y', `${y * 10}px`);
+                portrait.style.setProperty('--sheen-x', `${(x + 0.5) * 100}%`);
+                portrait.style.setProperty('--sheen-y', `${(y + 0.5) * 100}%`);
             });
         });
-    }
-
-    // Contact Form Handling
-    const contactForm = document.getElementById('contactForm');
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-
-            const formData = {
-                name: document.getElementById('name').value,
-                email: document.getElementById('email').value,
-                subject: document.getElementById('subject').value,
-                message: document.getElementById('message').value
-            };
-
-            console.log('Form submitted:', formData);
-
-            // Show success message (you can customize this)
-            alert('Thank you for your message! I will get back to you soon.');
-
-            // Reset form
-            contactForm.reset();
+        portraitStage.addEventListener('pointerleave', () => {
+            portraitSheen?.classList.remove('is-active');
+            portrait?.style.setProperty('--portrait-x', '0px');
+            portrait?.style.setProperty('--portrait-y', '0px');
         });
-    }
-
-    // Initialize - visual check
-    console.log('Portfolio site initialized');
+    };
+    enableSpatialEffects();
 });
