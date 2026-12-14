@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const navList = document.querySelector('.nav-links');
     const menuButton = document.querySelector('.hamburger');
     const menuIcon = menuButton?.querySelector('i');
+    const mobileNavQuery = window.matchMedia('(max-width: 680px)');
     const sections = [...document.querySelectorAll('main section[id]')];
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -12,15 +13,25 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', updateNavbar, { passive: true });
 
     const setMenuOpen = (open) => {
-        navList?.classList.toggle('active', open);
-        menuButton?.setAttribute('aria-expanded', String(open));
-        menuButton?.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-        menuIcon?.classList.toggle('fa-bars', !open);
-        menuIcon?.classList.toggle('fa-xmark', open);
+        const menuOpen = open && mobileNavQuery.matches;
+        const wasOpen = menuButton?.getAttribute('aria-expanded') === 'true';
+        navList?.classList.toggle('active', menuOpen);
+        if (navList) {
+            navList.toggleAttribute('inert', mobileNavQuery.matches && !menuOpen);
+            navList.setAttribute('aria-hidden', String(mobileNavQuery.matches && !menuOpen));
+        }
+        document.body.classList.toggle('menu-open', menuOpen);
+        menuButton?.setAttribute('aria-expanded', String(menuOpen));
+        menuButton?.setAttribute('aria-label', menuOpen ? 'Close navigation menu' : 'Open navigation menu');
+        menuIcon?.classList.toggle('fa-bars', !menuOpen);
+        menuIcon?.classList.toggle('fa-xmark', menuOpen);
+        if (!menuOpen && wasOpen && mobileNavQuery.matches) menuButton?.focus({ preventScroll: true });
     };
+    setMenuOpen(false);
     menuButton?.addEventListener('click', () => setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true'));
     navLinks.forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
     document.addEventListener('keydown', event => { if (event.key === 'Escape') setMenuOpen(false); });
+    mobileNavQuery.addEventListener('change', () => setMenuOpen(false));
 
     const sectionObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
